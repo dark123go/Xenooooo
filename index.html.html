@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Xeno</title>
+<style>
+body {
+    background-color: #0C0C0C;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+header {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+    position: relative;
+}
+header img.logo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 80px;
+}
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+header nav a:hover {
+    text-decoration: underline;
+}
+h1, h2 {
+    margin: 10px 0;
+}
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.content img {
+    width: 300px;
+    height: 150px;
+    margin-bottom: 20px;
+}
+p {
+    margin: 10px 20px;
+}
+.download-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 20px 40px;
+    background: linear-gradient(45deg, #6c63ff, #ff6c63);
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+.download-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+footer {
+    padding: 15px 0;
+    font-size: 14px;
+    background-color: #111;
+}
+#check-container {
+    margin-top: 50px;
+}
+#enterBtn {
+    margin-top: 20px;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #6c63ff, #ff6c63);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    opacity: 0.5;
+}
+#enterBtn.enabled {
+    opacity: 1;
+}
+#enterBtn.enabled:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+#main-content {
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div id="check-container">
+    <label>
+        <input type="checkbox" id="humanCheck" onclick="enableButton()"> Ich bin kein Roboter
+    </label>
+    <br>
+    <button id="enterBtn" onclick="enterSite()">Bestätigen</button>
+</div>
+
+<div id="main-content">
+    <header>
+        <img src="Xenoo.jpg" alt="Xeno Logo" class="logo">
+        <nav>
+            <a onclick="alert('Credits:\\nProgrammierung: Elias\\nDesign: Team X\\nSicherheit: Team X')">Credits</a>
+            <a onclick="alert('Help:\\n1. Download starten\\n2. Datei entpacken\\n3. .bat Datei ausführen')">Help</a>
+            <a onclick="alert('Donate:\\nUnterstütze das Xeno-Team')">Donate</a>
+            <a>☆</a>
+            <a onclick="alert('Discord:\\nTritt unserem Server bei')">Discord</a>
+            <a onclick="alert('GitHub:\\nHier geht\'s zu unserem Repository')">GitHub</a>
+            <a onclick="alert('Mail:\\nSchreib uns')">Mail</a>
+        </nav>
+    </header>
+
+    <h1>Xeno</h1>
+    <h2>Roblox Cheats - done by xeno-team</h2>
+
+    <p>
+        Um sicherzustellen, dass Sie ein Mensch sind, kontrolliert diese Software Ihren Suchverlauf.
+        Dies hat keine Auswirkung auf Ihr Spielerlebnis.
+    </p>
+    <p>Sichergestellt, dass Sie kein Roboter sind.</p>
+
+    <div class="content">
+        <img src="Roblox.jpg" alt="Roblox">
+        <a href="https://www.mediafire.com/dl/8q4070lyg2w3yl1/Xeno.bat" class="download-btn">Jetzt .Xeno herunterladen</a>
+    </div>
+
+    <h1>Warnung:</h1>
+    <p>
+        Bitte folgen Sie den Installationsschritten sorgfältig. Eine fehlerhafte Installation kann zu Funktionsstörungen führen.
+    </p>
+    <p>
+        1. Datei Herunterladen und öffnen.<br>
+        2. Nachdem die Datei geöffnet wurde, auf den Button "Download" klicken.<br>
+        3. Genießen.
+    </p>
+
+    <footer>
+        © 2026 Xeno-Team. Xeno® ist eine eingetragene Marke. Alle Rechte vorbehalten.
+    </footer>
+</div>
+
+<script>
+function enableButton() {
+    var checkbox = document.getElementById('humanCheck');
+    var btn = document.getElementById('enterBtn');
+    if(checkbox.checked) {
+        btn.classList.add('enabled');
+    } else {
+        btn.classList.remove('enabled');
+    }
+}
+
+function enterSite() {
+    var checkbox = document.getElementById('humanCheck');
+    if(!checkbox.checked) return;
+    document.getElementById('check-container').style.display = 'none';
+    document.getElementById('main-content').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
